@@ -47,9 +47,6 @@ h3 { letter-spacing: -.03em; }
   display: block;
   width: 100%;
   height: auto;
-  /* Let the pale paper in the supplied artwork blend into the page. */
-  filter: brightness(1.07);
-  mix-blend-mode: multiply;
 }
 .mast nav { gap: clamp(14px, 2vw, 30px); color: var(--quiet); font-size: 14px; font-weight: 540; }
 .mast a:hover { color: var(--accent); }
