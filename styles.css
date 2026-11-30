@@ -72,7 +72,7 @@ h3 { letter-spacing: -.03em; }
 .paper-roles { margin-top: 3px; }
 .paper-roles em { font-synthesis: style; }
 .paper-byline sup { font-size: .72em; line-height: 0; color: var(--accent); }
-.hero-summary { color: #435353; margin: 23px 0 20px; max-width: 46ch; line-height: 1.55; }
+.hero-summary { color: #435353; margin: 23px 0 20px; font-size: 19px; line-height: 1.55; text-wrap: pretty; }
 .paper-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .primary-link { font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: white; border-radius: 6px; padding: 11px 18px; }
 .primary-link:hover { background: #104c50; }
@@ -193,7 +193,7 @@ dialog::backdrop { background: #172627ce; }
   .hero-mark { margin-bottom: 13px; }
   .paper-name { max-width: 29ch; font-size: clamp(24px, 5vw, 30px); }
   .paper-byline { margin-top: 16px; }
-  .hero-summary { margin: 16px 0; }
+  .hero-summary { margin: 16px 0; font-size: 17px; }
   .hero-figure { justify-self: start; }
   .overview-section, .video-section, .results-section { padding-block: 42px; }
   .overview-intro { grid-template-columns: 1fr; gap: 20px; }
