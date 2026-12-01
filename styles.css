@@ -73,11 +73,9 @@ h3 { letter-spacing: -.03em; }
 .paper-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .primary-link { font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: white; border-radius: 6px; padding: 11px 18px; }
 .primary-link:hover { background: #104c50; }
-.code-link, .pending-resource { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 6px; padding: 9px 12px; font-size: 14px; font-weight: 600; }
+.code-link { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 6px; padding: 9px 12px; font-size: 14px; font-weight: 600; }
 .code-link { background: white; border: 1px solid #9fb5b3; color: var(--accent); }
 .code-link:hover { background: #eaf1ef; border-color: var(--accent); }
-.pending-resource { color: var(--quiet); background: #eaf0ee; }
-.pending-resource small { font-size: 11px; font-weight: 450; }
 .play-glyph { width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
 .hero-figure { width: min(100%, 570px); min-width: 0; justify-self: end; }
 .hero-task { margin: 0 0 7px; font-size: 15px; font-weight: 650; }
@@ -165,6 +163,8 @@ h3 { letter-spacing: -.03em; }
 .result-table u { text-underline-offset: 2px; }
 .table-note { color: var(--quiet); font-size: 13px; line-height: 1.55; margin-top: 10px; text-align: justify; }
 .citation-section { padding-bottom: clamp(32px, 4vw, 56px); }
+.citation-section pre { margin: 16px 0 0; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: #f9fbfa; font: 14px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.citation-section code { font: inherit; }
 .foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 20px; min-height: 84px; padding-block: 16px; border-top: 1px solid var(--line); }
 .site-credit { font-size: 14px; color: var(--quiet); }
 .site-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
