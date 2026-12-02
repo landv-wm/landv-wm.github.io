@@ -185,6 +185,33 @@
 </table></div>
       <p class="table-note">Object Consistency Pass Rate (%, higher is better) across camera views, time, and both together (Joint). DD2 denotes DriveDreamer-2. <strong>Bold</strong> and <u>underlined</u> values mark the best and second-best results.</p>
     </section>
+    <section class="table-section" id="reconstruction" aria-labelledby="reconstruction-title">
+      <h3 id="reconstruction-title">Downstream 3D reconstruction</h3>
+      <p>How well can a 3D scene fitted to generated observations reproduce real camera images and LiDAR scans? We fit SplatAD to alternating observations in one 17-timestep window from each of the 150 nuScenes validation scenes. We exclude the conditioning frame and score the reconstruction at held-out poses along the same driving trajectory.</p>
+      <div class="reconstruction-example" aria-label="Held-out front-camera view in scene-0561">
+        <figure><figcaption>Real observation</figcaption><img src="assets/images/reconstruction/scene-0561-reference.webp" width="416" height="240" loading="lazy" alt="Held-out front-camera image of a tree-lined intersection beside an office building."></figure>
+        <figure><figcaption>Fit to UniScene</figcaption><img src="assets/images/reconstruction/scene-0561-uniscene.webp" width="416" height="240" loading="lazy" alt="SplatAD rendering at the same pose after fitting to UniScene RGB and LiDAR."></figure>
+        <figure><figcaption>Fit to LandV</figcaption><img src="assets/images/reconstruction/scene-0561-landv.webp" width="416" height="240" loading="lazy" alt="SplatAD rendering at the same pose after fitting to LandV RGB and LiDAR."></figure>
+      </div>
+      <p class="reconstruction-caption">Held-out front view at <i>t</i> = 2 in scene-0561. Both reconstructions use the corresponding generator’s RGB and LiDAR for fitting.</p>
+      <div class="table-scroll" tabindex="0" aria-label="Scroll 3D reconstruction results horizontally">
+        <table class="result-table generation-table" aria-label="Held-out same-trajectory reconstruction on nuScenes">
+          <thead><tr><th scope="col">Fit input</th><th scope="col">Source</th><th scope="col">PSNR ↑ (dB)</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">Depth ↓ (m²)</th><th scope="col">CD ↓ (m²)</th><th scope="col">Range MAE ↓ (m)</th></tr></thead>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="3">RGB</th><th scope="row">Real data</th><td>28.119</td><td>0.811</td><td>0.232</td><td>25.917</td><td>492.731</td><td>14.627</td></tr>
+            <tr><th scope="row">UniScene</th><td>18.347</td><td>0.528</td><td>0.522</td><td>40.146</td><td>343.925</td><td>14.600</td></tr>
+            <tr class="ours"><th scope="row">LandV</th><td>23.620</td><td>0.692</td><td>0.315</td><td>27.809</td><td>459.443</td><td>14.520</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="3">RGB + LiDAR</th><th scope="row">Real data</th><td>28.656</td><td>0.827</td><td>0.239</td><td>0.964</td><td>6.265</td><td>2.507</td></tr>
+            <tr><th scope="row">UniScene</th><td>18.425</td><td>0.536</td><td>0.538</td><td>4.397</td><td>16.575</td><td>5.438</td></tr>
+            <tr class="ours"><th scope="row">LandV</th><td>23.723</td><td>0.699</td><td>0.327</td><td>2.164</td><td>8.936</td><td>3.288</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Each scene has equal weight. Fit input specifies the sensors used to train SplatAD. For generation, LandV receives real first-frame RGB and LiDAR, while UniScene receives real first-frame RGB. Depth is the median squared range error per scan. CD is the bidirectional squared Chamfer distance. Geometry metrics use valid measured returns from 4 to 80 m.</p>
+      <p class="reconstruction-links"><a href="https://github.com/fjscfy/LandV/tree/main/benchmark/reconstruction">Evaluation protocol and code</a> · <a href="https://github.com/fjscfy/LandV/blob/main/benchmark/reconstruction/data/per_scene.csv">Per-scene scores</a></p>
+    </section>
   </div></section>
   <section class="citation-section wrap" id="bibtex" aria-labelledby="bibtex-title">
     <h2 id="bibtex-title">BibTeX</h2>
