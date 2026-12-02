@@ -209,7 +209,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">Each scene has equal weight. Fit input specifies the sensors used to train SplatAD. For generation, LandV receives real first-frame RGB and LiDAR, while UniScene receives real first-frame RGB. Depth is the median squared range error per scan. CD is the bidirectional squared Chamfer distance. Geometry metrics use valid measured returns from 4 to 80 m.</p>
+      <p class="table-note">Adding LandV’s LiDAR to the same RGB clips reduces range MAE by 77.4% on held-out real scans. Each scene has equal weight. Fit input specifies the sensors used to train SplatAD. For generation, LandV receives real first-frame RGB and LiDAR, while UniScene receives real first-frame RGB. Depth is the median squared range error per scan. CD is the bidirectional squared Chamfer distance. Geometry metrics use valid measured returns from 4 to 80 m.</p>
       <p class="reconstruction-links"><a href="https://github.com/fjscfy/LandV/tree/main/benchmark/reconstruction">Evaluation protocol and code</a> · <a href="https://github.com/fjscfy/LandV/blob/main/benchmark/reconstruction/data/per_scene.csv">Per-scene scores</a></p>
     </section>
   </div></section>
