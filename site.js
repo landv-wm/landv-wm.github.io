@@ -112,6 +112,7 @@ function selectClip(group, id, updateAddress = true) {
         button.className = 'clip';
         button.dataset.clip = clipId;
         const thumb = document.createElement('img');
+        thumb.loading = 'lazy';
         thumb.src = 'assets/images/' + clipId + '-thumb.webp';
         thumb.alt = '';
         button.append(thumb, document.createTextNode(scene));
@@ -129,7 +130,7 @@ function selectClip(group, id, updateAddress = true) {
   const path = 'assets/videos/' + key;
   if (player.getAttribute('src') !== path + '.mp4') {
     player.pause();
-    player.poster = path + '.jpg';
+    if (player.preload !== 'none') player.poster = path + '.jpg';
     player.src = path + '.mp4';
     applyRate();
     if (resume) player.play().catch(() => {});
@@ -151,6 +152,14 @@ const request = new URLSearchParams(location.search).get('clip');
 const match = Object.keys(library).find(group => library[group].clips.some(([key]) => key === request));
 selectClip(match || 'prediction', request, false);
 applyRate();
+const galleryObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) {
+    player.poster = player.getAttribute('src').replace(/\.mp4$/, '.jpg');
+    player.preload = 'metadata';
+    galleryObserver.disconnect();
+  }
+}, {rootMargin: '150px'});
+galleryObserver.observe(player);
 
 const hero = document.getElementById('hero-sequence');
 const heroToggle = document.getElementById('hero-toggle');
@@ -228,25 +237,36 @@ function setHeroSpeed() {
 function updateHeroToggle() {
   heroToggle.textContent = hero.paused ? 'Play' : 'Pause';
 }
-function playHero() {
-  hero.play().catch(updateHeroToggle);
+let heroVisible = false;
+let heroPlaybackEnabled = !reducedMotion.matches;
+function syncHeroPlayback() {
+  if (heroVisible && heroPlaybackEnabled && !document.hidden) {
+    if (hero.paused) hero.play().catch(updateHeroToggle);
+  } else {
+    hero.pause();
+  }
 }
 hero.controls = false;
 heroToggle.parentElement.hidden = false;
 heroToggle.addEventListener('click', () => {
-  if (hero.paused) playHero();
-  else hero.pause();
+  heroPlaybackEnabled = hero.paused;
+  syncHeroPlayback();
 });
 heroSpeed.addEventListener('change', setHeroSpeed);
 hero.addEventListener('loadedmetadata', setHeroSpeed);
 hero.addEventListener('play', updateHeroToggle);
 hero.addEventListener('pause', updateHeroToggle);
 reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) hero.pause();
+  heroPlaybackEnabled = !reducedMotion.matches;
+  syncHeroPlayback();
 });
 heroSpeed.value = 'slow';
 setHeroSpeed();
-if (!reducedMotion.matches) playHero();
+document.addEventListener('visibilitychange', syncHeroPlayback);
+new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  syncHeroPlayback();
+}).observe(hero.closest('.hero-figure'));
 
 const modal = document.getElementById('figure-dialog');
 const fullFigure = document.getElementById('full-figure');
